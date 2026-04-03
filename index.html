@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odisha Seva - All-In-One Admin Panel</title>
+    <style>
+        :root { 
+            --orange: #FF8C00; 
+            --dark-orange: #E67E22;
+            --sidebar-bg: #1a252f;
+            --light-bg: #f4f7f6;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: var(--light-bg); }
+        
+        /* LOGIN PAGE STYLES */
+        #loginPage {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #FF8C00 0%, #cc7000 100%);
+        }
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 360px;
+            border-bottom: 5px solid var(--dark-orange);
+        }
+        .login-card img { width: 80px; margin-bottom: 10px; }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #eee; border-radius: 8px; box-sizing: border-box; outline: none; }
+        input:focus { border-color: var(--orange); }
+        .btn { width: 100%; padding: 14px; background: var(--orange); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.3s; }
+        .btn:hover { background: var(--dark-orange); transform: scale(1.02); }
+
+        /* DASHBOARD STYLES */
+        #dashboard { display: none; height: 100vh; flex-direction: column; }
+        .navbar { background: white; padding: 10px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--orange); box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 10; }
+        .main-container { display: flex; flex: 1; overflow: hidden; }
+        
+        /* SIDEBAR */
+        .sidebar { width: 260px; background: var(--sidebar-bg); color: white; padding: 20px 10px; }
+        .sidebar li { padding: 15px; list-style: none; cursor: pointer; border-radius: 8px; margin-bottom: 5px; transition: 0.3s; display: flex; align-items: center; }
+        .sidebar li:hover { background: var(--orange); }
+        .sidebar li.active { background: var(--orange); }
+
+        /* CONTENT AREA */
+        .content { flex: 1; padding: 30px; overflow-y: auto; background: #f8f9fa; }
+        .section-title { color: #2c3e50; border-left: 5px solid var(--orange); padding-left: 15px; margin-bottom: 25px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        
+        /* SERVICE CARDS */
+        .card {
+            background: white; padding: 20px; border-radius: 12px; text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-decoration: none; color: #333;
+            transition: 0.3s; border: 1px solid #eee;
+        }
+        .card:hover { border-color: var(--orange); transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card b { display: block; font-size: 16px; margin-bottom: 5px; }
+        .card span { font-size: 12px; color: #7f8c8d; }
+
+        .hidden { display: none; }
+
+        /* PRINT RECEIPT STYLE */
+        @media print {
+            body * { visibility: hidden; }
+            #printReceiptArea, #printReceiptArea * { visibility: visible; }
+            #printReceiptArea { position: absolute; left: 0; top: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="loginPage">
+    <div class="login-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Seal_of_Odisha.png">
+        <h2 style="margin: 5px 0;">ODISHA SEVA</h2>
+        <p style="color: #666; margin-bottom: 20px;">Admin Access Only</p>
+        <input type="text" id="uid" placeholder="Admin ID (6370747500)">
+        <input type="password" id="ups" placeholder="Password">
+        <button class="btn" onclick="login()">LOGIN</button>
+        <p id="errorMsg" style="color:red; font-size:13px; margin-top:10px;"></p>
+    </div>
+</div>
+
+<div id="dashboard">
+    <div class="navbar">
+        <h3 style="color: var(--orange); margin:0;">ODISHA GOVT PANEL</h3>
+        <div style="font-weight:bold;">User: <span id="displayUser">6370747500</span></div>
+    </div>
+
+    <div class="main-container">
+        <div class="sidebar">
+            <li onclick="tab('home')">🏠 All Services</li>
+            <li onclick="tab('pension')">👴 Pension Portal</li>
+            <li onclick="tab('receipt')">📄 Create Receipt</li>
+            <li onclick="tab('settings')">👤 Admin Settings</li>
+            <li onclick="location.reload()" style="background:#c0392b; margin-top:50px;">🚪 Logout</li>
+        </div>
+
+        <div class="content">
+            
+            <div id="home">
+                <h2 class="section-title">Common Services</h2>
+                <div class="grid">
+                    <a href="https://edistrict.odisha.gov.in/" target="_blank" class="card"><b>📄 e-District</b><span>Certificates & Permits</span></a>
+                    <a href="https://kalia.odisha.gov.in/" target="_blank" class="card"><b>🌾 KALIA Yojana</b><span>Farmer Status</span></a>
+                    <a href="https://bsky.odisha.gov.in/" target="_blank" class="card"><b>🏥 Biju Swasthya</b><span>Health Card</span></a>
+                    <a href="https://scholarships.odisha.gov.in/" target="_blank" class="card"><b>🎓 Scholarship</b><span>State Students</span></a>
+                    <a href="https://bhulekh.ori.nic.in/" target="_blank" class="card"><b>🗺️ Bhulekh</b><span>Land Records</span></a>
+                    <a href="https://food.odisha.gov.in/" target="_blank" class="card"><b>🍚 Ration Card</b><span>Food Supply</span></a>
+                    <a href="https://rtp.odisha.gov.in/roadtax/" target="_blank" class="card"><b>🚗 RTO / Vahan</b><span>DL & Vehicle Tax</span></a>
+                </div>
+            </div>
+
+            <div id="pension" class="hidden">
+                <h2 class="section-title">Pension & Social Security</h2>
+                <div class="grid">
+                    <a href="https://pension.ssepd.gov.in/public/pension_status.aspx" target="_blank" class="card"><b>🔍 Check Status</b><span>Madhu Babu Pension</span></a>
+                    <a href="https://pension.ssepd.gov.in/registration/registration.aspx" target="_blank" class="card"><b>📝 New Registration</b><span>Apply Online</span></a>
+                    <a href="https://nsap.nic.in/" target="_blank" class="card"><b>🇮🇳 NSAP Portal</b><span>Central Schemes</span></a>
+                </div>
+            </div>
+
+            <div id="receipt" class="hidden">
+                <h2 class="section-title">Acknowledgement Generator</h2>
+                <div style="background:white; padding:30px; border-radius:15px; width:450px; box-shadow:0 5px 15px rgba(0,0,0,0.1);">
+                    <label>Applicant Name</label>
+                    <input type="text" id="rName" placeholder="Full Name">
+                    <label>Service Type</label>
+                    <select id="rService">
+                        <option>Income Certificate</option>
+                        <option>Caste Certificate</option>
+                        <option>Pension Application</option>
+                        <option>Ration Card e-KYC</option>
+                    </select>
+                    <label>Application ID</label>
+                    <input type="text" id="rId" placeholder="Ex: OD/2026/XXXXX">
+                    <button class="btn" onclick="printReceipt()">GENERATE & PRINT</button>
+                </div>
+            </div>
+
+            <div id="settings" class="hidden">
+                <h2 class="section-title">Admin Profile</h2>
+                <div style="background:white; padding:30px; border-radius:15px; width:400px;">
+                    <p><b>User ID:</b> 6370747500</p>
+                    <hr>
+                    <label>Update Admin Password:</label>
+                    <input type="password" id="nPass" placeholder="Enter New Password">
+                    <button class="btn" onclick="updatePass()">SAVE PASSWORD</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="printReceiptArea" style="display:none; padding:50px; border:3px solid #333; font-family: serif;">
+    <center>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Seal_of_Odisha.png" width="80">
+        <h1>GOVERNMENT OF ODISHA</h1>
+        <h3>ACKNOWLEDGEMENT SLIP</h3>
+    </center>
+    <hr>
+    <div style="font-size: 20px; line-height: 2; margin-top: 30px;">
+        <p><b>Date:</b> <span id="pDate"></span></p>
+        <p><b>Application ID:</b> <span id="pId"></span></p>
+        <p><b>Applicant Name:</b> <span id="pName"></span></p>
+        <p><b>Applied Service:</b> <span id="pServ"></span></p>
+        <p><b>Status:</b> Received Successfully</p>
+    </div>
+    <div style="margin-top: 100px; text-align: right;">
+        <p>__________________________<br>Computer Generated Seal</p>
+    </div>
+</div>
+
+<script>
+    const ADMIN_USER = "6370747500";
+    
+    // Password Logic
+    if(!localStorage.getItem('pass')) { localStorage.setItem('pass', '6370747500'); }
+
+    function login() {
+        let u = document.getElementById('uid').value;
+        let p = document.getElementById('ups').value;
+        if(u === ADMIN_USER && p === localStorage.getItem('pass')) {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'flex';
+        } else {
+            document.getElementById('errorMsg').innerText = "Wrong ID/Password!";
+        }
+    }
+
+    function tab(id) {
+        // Hide all sections
+        ['home', 'pension', 'receipt', 'settings'].forEach(s => {
+            document.getElementById(s).classList.add('hidden');
+        });
+        // Show target section
+        document.getElementById(id).classList.remove('hidden');
+    }
+
+    function updatePass() {
+        let np = document.getElementById('nPass').value;
+        if(np.length > 3) {
+            localStorage.setItem('pass', np);
+            alert("Password Changed Successfully!");
+            location.reload();
+        } else {
+            alert("Min 4 characters needed.");
+        }
+    }
+
+    function printReceipt() {
+        let name = document.getElementById('rName').value;
+        let serv = document.getElementById('rService').value;
+        let id = document.getElementById('rId').value;
+        
+        if(!name || !id) return alert("Fill all details!");
+
+        document.getElementById('pName').innerText = name;
+        document.getElementById('pServ').innerText = serv;
+        document.getElementById('pId').innerText = id;
+        document.getElementById('pDate').innerText = new Date().toLocaleString();
+
+        window.print();
+    }
+</script>
+
+</body>
+</html>
